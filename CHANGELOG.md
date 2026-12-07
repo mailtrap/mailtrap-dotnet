@@ -1,3 +1,28 @@
+## [3.11.0] - 2026-12-07
+
+<!-- Release notes generated using configuration in .github/release.yml at main -->
+
+## What's Changed
+### Changes
+* Add rejected_at to the thread message delivery by @piobeny in https://github.com/mailtrap/mailtrap-dotnet/pull/270
+* Add the Subscription Topics API (list and get) by @Rabsztok in https://github.com/mailtrap/mailtrap-dotnet/pull/271
+* Add email-log topic events and topic unsubscriptions in suppressions by @Rabsztok in https://github.com/mailtrap/mailtrap-dotnet/pull/274
+* Remove CODEOWNERS by @mklocek in https://github.com/mailtrap/mailtrap-dotnet/pull/284
+* Add subscription topic preferences to contacts and contact imports by @Rabsztok in https://github.com/mailtrap/mailtrap-dotnet/pull/272
+* Add the campaign subscription topic and campaigns webhooks by @Rabsztok in https://github.com/mailtrap/mailtrap-dotnet/pull/273
+### Dependencies
+* Bump dotnet-sdk from 10.0.102 to 10.0.404 in the minor-and-patch group by @dependabot[bot] in https://github.com/mailtrap/mailtrap-dotnet/pull/275
+* Bump the actions group with 4 updates by @dependabot[bot] in https://github.com/mailtrap/mailtrap-dotnet/pull/276
+* Bump coverlet.collector from 8.0.0 to 10.1.1 by @dependabot[bot] in https://github.com/mailtrap/mailtrap-dotnet/pull/278
+* Bump Microsoft.CodeAnalysis.NetAnalyzers from 10.0.201 to 11.0.100 by @dependabot[bot] in https://github.com/mailtrap/mailtrap-dotnet/pull/279
+* Bump Microsoft.Extensions.Hosting and 11 others by @dependabot[bot] in https://github.com/mailtrap/mailtrap-dotnet/pull/280
+* Bump MinVer from 7.0.0 to 8.0.0 by @dependabot[bot] in https://github.com/mailtrap/mailtrap-dotnet/pull/283
+* Bump Microsoft.SourceLink.GitHub from 10.0.404 to 11.0.100 by @dependabot[bot] in https://github.com/mailtrap/mailtrap-dotnet/pull/282
+* Bump the minor-and-patch group with 1 update by @dependabot[bot] in https://github.com/mailtrap/mailtrap-dotnet/pull/281
+
+
+**Full Changelog**: https://github.com/mailtrap/mailtrap-dotnet/compare/v3.10.1...v3.11.0
+
 ## [3.10.1] - 2026-11-12
 
 ## What's Changed

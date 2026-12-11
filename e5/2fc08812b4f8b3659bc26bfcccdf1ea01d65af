@@ -1,0 +1,36 @@
+README.md
+  h_68ae9308e52348 304
+examples/Mailtrap.Example.Contact/Program.cs
+  h_68ae9308e52348 34-35,37-40,103-128
+src/Mailtrap.Abstractions/Contacts/IContactCollectionResource.cs
+  h_68ae9308e52348 125-147
+src/Mailtrap.Abstractions/Contacts/Models/ContactListFilter.cs
+  h_68ae9308e52348 1-66
+src/Mailtrap.Abstractions/Contacts/Models/ContactPage.cs
+  h_68ae9308e52348 1-31
+src/Mailtrap.Abstractions/Core/Models/CursorPagination.cs
+  h_68ae9308e52348 1-86
+src/Mailtrap/Contacts/ContactCollectionResource.cs
+  h_68ae9308e52348 14-20,51-55,59-101
+tests/Mailtrap.IntegrationTests/Contacts/ContactsIntegrationTests.cs
+  h_68ae9308e52348 32-172
+tests/Mailtrap.IntegrationTests/Contacts/GetAll_Success.json
+  h_68ae9308e52348 1-16,18-37,39
+tests/Mailtrap.IntegrationTests/Contacts/GetAll_Unprocessable.json
+  h_68ae9308e52348 1-7
+tests/Mailtrap.IntegrationTests/Contacts/GetAll_WithFilter_Success.json
+  h_68ae9308e52348 1-26
+tests/Mailtrap.UnitTests/Contacts/ContactCollectionResourceTests.cs
+  h_68ae9308e52348 253-347
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "e52fc08812b4f8b3659bc26bfcccdf1ea01d65af",
+  "prompts": {},
+  "humans": {
+    "h_68ae9308e52348": {
+      "author": "Alex Shchyhol <oleksandr.shchyhol@railsware.com>"
+    }
+  }
+}

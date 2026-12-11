@@ -123,6 +123,29 @@ public interface IContactCollectionResource : IRestResource
     public IContactEventCollectionResource Events(string contactId);
 
     /// <summary>
+    /// Gets a page of the account's contacts, matching the specified <paramref name="filter"/>.
+    /// </summary>
+    ///
+    /// <param name="filter">
+    /// Optional filtering and pagination parameters.
+    /// </param>
+    ///
+    /// <param name="cancellationToken">
+    /// Token to control operation cancellation.
+    /// </param>
+    ///
+    /// <returns>
+    /// A page of contacts and the pagination metadata.
+    /// </returns>
+    ///
+    /// <remarks>
+    /// Pagination is cursor based: pass <see cref="CursorPagination.NextToken"/> as
+    /// <see cref="ContactListFilter.Token"/> to get the next page, and stop when it is <see langword="null"/>.<br />
+    /// The API rejects an invalid filter value with HTTP 422 instead of ignoring it.
+    /// </remarks>
+    public Task<ContactPage> GetAll(ContactListFilter? filter = null, CancellationToken cancellationToken = default);
+
+    /// <summary>
     /// Creates a new contact with details specified by <paramref name="request"/>.
     /// </summary>
     ///

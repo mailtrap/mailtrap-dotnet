@@ -250,5 +250,100 @@ internal sealed class ContactCollectionResourceTests
 
     #endregion
 
+    #region GetAll
+
+    [Test]
+    public async Task GetAll_ShouldNotAppendQueryParameters_WhenCalledWithoutFilter()
+    {
+        // Arrange
+        var commandFactoryMock = new Mock<IRestResourceCommandFactory>();
+        var commandMock = new Mock<IRestResourceCommand<ContactPage>>();
+        commandMock
+            .Setup(c => c.Execute(It.IsAny<CancellationToken>()))
+            .ReturnsAsync(new ContactPage());
+        commandFactoryMock
+            .Setup(f => f.CreateGet<ContactPage>(It.IsAny<Uri>()))
+            .Returns(commandMock.Object);
+
+        var resource = new ContactCollectionResource(commandFactoryMock.Object, _resourceUri);
+
+        // Act
+        await resource.GetAll();
+
+        // Assert
+        commandFactoryMock.Verify(f => f.CreateGet<ContactPage>(_resourceUri), Times.Once);
+    }
+
+    [Test]
+    public async Task GetAll_ShouldAppendOnlyProvidedQueryParameters()
+    {
+        // Arrange
+        var commandFactoryMock = new Mock<IRestResourceCommandFactory>();
+        var commandMock = new Mock<IRestResourceCommand<ContactPage>>();
+        commandMock
+            .Setup(c => c.Execute(It.IsAny<CancellationToken>()))
+            .ReturnsAsync(new ContactPage());
+
+        Uri? capturedUri = null;
+        commandFactoryMock
+            .Setup(f => f.CreateGet<ContactPage>(It.IsAny<Uri>()))
+            .Callback<Uri, string[]>((uri, _) => capturedUri = uri)
+            .Returns(commandMock.Object);
+
+        var resource = new ContactCollectionResource(commandFactoryMock.Object, _resourceUri);
+        var filter = new ContactListFilter
+        {
+            SegmentId = 12,
+            Status = ContactStatus.Subscribed,
+            Email = string.Empty,
+            Token = string.Empty
+        };
+
+        // Act
+        await resource.GetAll(filter);
+
+        // Assert
+        capturedUri.Should().NotBeNull();
+        capturedUri!.Query.Should().Be("?segment_id=12&status=subscribed");
+    }
+
+    [Test]
+    public async Task GetAll_ShouldAppendAllQueryParameters_WhenAllFiltersAreProvided()
+    {
+        // Arrange
+        var commandFactoryMock = new Mock<IRestResourceCommandFactory>();
+        var commandMock = new Mock<IRestResourceCommand<ContactPage>>();
+        commandMock
+            .Setup(c => c.Execute(It.IsAny<CancellationToken>()))
+            .ReturnsAsync(new ContactPage());
+
+        Uri? capturedUri = null;
+        commandFactoryMock
+            .Setup(f => f.CreateGet<ContactPage>(It.IsAny<Uri>()))
+            .Callback<Uri, string[]>((uri, _) => capturedUri = uri)
+            .Returns(commandMock.Object);
+
+        var resource = new ContactCollectionResource(commandFactoryMock.Object, _resourceUri);
+        var filter = new ContactListFilter
+        {
+            ListId = 3229,
+            SegmentId = 12,
+            Status = ContactStatus.Unsubscribed,
+            Email = "john@",
+            PerPage = 50,
+            Token = "WzE3NDI4MjA2MDAyMzBd"
+        };
+
+        // Act
+        await resource.GetAll(filter);
+
+        // Assert
+        capturedUri.Should().NotBeNull();
+        capturedUri!.Query.Should().Be(
+            "?list_id=3229&segment_id=12&status=unsubscribed&email=john%40&per_page=50&token=WzE3NDI4MjA2MDAyMzBd");
+    }
+
+    #endregion
+
     private ContactCollectionResource CreateResource() => new(_commandFactoryMock, _resourceUri);
 }

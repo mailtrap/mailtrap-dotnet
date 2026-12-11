@@ -31,11 +31,13 @@ try
     // Get resource for contacts collection
     IContactCollectionResource contactsResource = accountResource.Contacts();
 
-    // Get all contacts for account
-    // TODO: Enable when GetAll is implemented
-    IList<Contact> contacts = /*await contactsResource.GetAll()*/ [];
+    // List the subscribed contacts of a contact segment, two pages of 25
+    await ListSubscribedContactsOfSegment(logger, contactsResource, segmentId: 12);
 
-    Contact? contact = contacts
+    // Find contacts by email (case-insensitive substring match)
+    ContactPage contactsByEmail = await contactsResource.GetAll(new ContactListFilter { Email = contactEmail });
+
+    Contact? contact = contactsByEmail.Data
         .FirstOrDefault(p => string.Equals(p.Email, contactEmail, StringComparison.OrdinalIgnoreCase));
 
 
@@ -97,4 +99,30 @@ catch (Exception ex)
     logger.LogError(ex, "An error occurred during API call.");
     Environment.FailFast(ex.Message);
     throw;
+}
+
+internal sealed partial class Program
+{
+    // Kept outside the top-level statements to stay within the CA1506 coupling limit.
+    private static async Task ListSubscribedContactsOfSegment(
+        ILogger logger,
+        IContactCollectionResource contactsResource,
+        long segmentId)
+    {
+        var filter = new ContactListFilter
+        {
+            SegmentId = segmentId,
+            Status = ContactStatus.Subscribed,
+            PerPage = 25
+        };
+        ContactPage page = await contactsResource.GetAll(filter);
+        logger.LogInformation("Fetched {Count} contact(s) of segment {SegmentId}.", page.Data.Count, segmentId);
+
+        // Pagination is cursor based: pass the returned token back to get the next page
+        if (page.Pagination?.NextToken is not null)
+        {
+            ContactPage nextPage = await contactsResource.GetAll(filter with { Token = page.Pagination.NextToken });
+            logger.LogInformation("Fetched {Count} more contact(s).", nextPage.Data.Count);
+        }
+    }
 }

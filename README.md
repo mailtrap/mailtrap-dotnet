@@ -301,8 +301,9 @@ private static SendEmailRequest TemplateBasedRequest()
 
 ### Contacts Management
 
-- Contacts management, including subscription topic preferences – [`examples/Mailtrap.Example.Contact`](examples/Mailtrap.Example.Contact/)
+- Contacts management (list with filters and pagination, CRUD), including subscription topic preferences – [`examples/Mailtrap.Example.Contact`](examples/Mailtrap.Example.Contact/)
 - Contact lists management – [`examples/Mailtrap.Example.ContactLists`](examples/Mailtrap.Example.ContactLists/)
+- Contact segments management (CRUD with conditions and contact counts) – [`examples/Mailtrap.Example.ContactSegments`](examples/Mailtrap.Example.ContactSegments/)
 - Contact fields management – [`examples/Mailtrap.Example.ContactFields`](examples/Mailtrap.Example.ContactFields/)
 - Contact import management, including subscription topic preferences – [`examples/Mailtrap.Example.ContactImports`](examples/Mailtrap.Example.ContactImports/)
 - Contact export management – [`examples/Mailtrap.Example.ContactExports`](examples/Mailtrap.Example.ContactExports/)

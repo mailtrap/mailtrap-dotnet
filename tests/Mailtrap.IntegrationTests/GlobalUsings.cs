@@ -25,6 +25,8 @@ global using Mailtrap.ContactImports.Models;
 global using Mailtrap.ContactImports.Requests;
 global using Mailtrap.ContactLists.Models;
 global using Mailtrap.ContactLists.Requests;
+global using Mailtrap.ContactSegments.Models;
+global using Mailtrap.ContactSegments.Requests;
 global using Mailtrap.ContactFields.Models;
 global using Mailtrap.ContactFields.Requests;
 global using Mailtrap.ContactEvents.Models;

@@ -1,0 +1,7 @@
+{
+  "errors": {
+    "base": [
+      "There must be no ongoing email campaigns using this contact segment."
+    ]
+  }
+}

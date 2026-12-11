@@ -109,6 +109,7 @@ internal sealed partial class Program
         IContactCollectionResource contactsResource)
     {
         // Set SegmentId to list only the contacts of one contact segment.
+        // Mailtrap.Example.ContactSegments does that for the segment it creates.
         var filter = new ContactListFilter
         {
             Status = ContactStatus.Subscribed,

@@ -8,6 +8,7 @@ internal sealed class ContactCollectionResource : RestResource, IContactCollecti
     private const string ExportsSegment = "exports";
     private const string ImportsSegment = "imports";
     private const string ListsSegment = "lists";
+    private const string SegmentsSegment = "segments";
     private const string FieldsSegment = "fields";
     private const string EventsSegment = "events";
 
@@ -38,6 +39,12 @@ internal sealed class ContactCollectionResource : RestResource, IContactCollecti
 
     public IContactListResource List(long listId)
             => new ContactListResource(RestResourceCommandFactory, ResourceUri.Append(ListsSegment).Append(listId));
+
+    public IContactSegmentCollectionResource Segments()
+        => new ContactSegmentCollectionResource(RestResourceCommandFactory, ResourceUri.Append(SegmentsSegment));
+
+    public IContactSegmentResource Segment(long segmentId)
+            => new ContactSegmentResource(RestResourceCommandFactory, ResourceUri.Append(SegmentsSegment).Append(segmentId));
 
     public IContactFieldCollectionResource Fields()
         => new ContactFieldCollectionResource(RestResourceCommandFactory, ResourceUri.Append(FieldsSegment));

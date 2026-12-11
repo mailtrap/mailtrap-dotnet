@@ -185,6 +185,52 @@ internal sealed class ContactCollectionResourceTests
 
     #endregion
 
+    #region Segments
+
+    [Test]
+    public void Segments_ShouldReturnContactSegmentCollectionResource()
+    {
+        // Arrange
+        var client = CreateResource();
+
+        // Act
+        var result = client.Segments();
+
+        // Assert
+        ResourceValidator.Validate<IContactSegmentCollectionResource, ContactSegmentCollectionResource>(
+            result, client.ResourceUri.Append(UrlSegmentsTestConstants.SegmentsSegment));
+    }
+
+    [Test]
+    public void Segment_ShouldReturnContactSegmentResource()
+    {
+        // Arrange
+        var client = CreateResource();
+        var segmentId = TestContext.CurrentContext.Random.NextLong();
+
+        // Act
+        var result = client.Segment(segmentId);
+
+        // Assert
+        ResourceValidator.Validate<IContactSegmentResource, ContactSegmentResource>(
+            result, client.ResourceUri.Append(UrlSegmentsTestConstants.SegmentsSegment).Append(segmentId));
+    }
+
+    [Test]
+    public void Segment_ShouldThrowArgumentOutOfRangeException_WhenIdIsEqualOrLessThanZero([Values(0, -1)] long segmentId)
+    {
+        // Arrange
+        var client = CreateResource();
+
+        // Act
+        var act = () => client.Segment(segmentId);
+
+        // Assert
+        act.Should().Throw<ArgumentOutOfRangeException>();
+    }
+
+    #endregion
+
     #region Fields
 
     [Test]

@@ -84,6 +84,32 @@ public interface IContactCollectionResource : IRestResource
     public IContactListResource List(long listId);
 
     /// <summary>
+    /// Gets contact segment collection resource for the account, represented by this resource instance.
+    /// </summary>
+    ///
+    /// <returns>
+    /// <see cref="IContactSegmentCollectionResource"/> for the account, represented by this resource instance.
+    /// </returns>
+    public IContactSegmentCollectionResource Segments();
+
+    /// <summary>
+    /// Gets resource for a specific contact segment identified by <paramref name="segmentId"/>.
+    /// </summary>
+    ///
+    /// <param name="segmentId">
+    /// Unique Contact Segment ID to get resource for.
+    /// </param>
+    ///
+    /// <returns>
+    /// <see cref="IContactSegmentResource"/> for the contact segment with the specified ID.
+    /// </returns>
+    ///
+    /// <exception cref="ArgumentOutOfRangeException">
+    /// When <paramref name="segmentId"/> is less than or equal to zero.
+    /// </exception>
+    public IContactSegmentResource Segment(long segmentId);
+
+    /// <summary>
     /// Gets contact field collection resource for the account, represented by this resource instance.
     /// </summary>
     ///

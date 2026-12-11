@@ -29,46 +29,147 @@ internal sealed class ContactsIntegrationTests
         _jsonSerializerOptions = _clientConfig.ToJsonSerializerOptions();
     }
 
-    // TODO: Enable when GetAll is implemented
-    // [Test]
-    // public async Task GetAll_Success()
-    // {
-    //     // Arrange
-    //     var httpMethod = HttpMethod.Get;
-    //     var requestUri = _resourceUri.AbsoluteUri;
+    [Test]
+    public async Task GetAll_Success()
+    {
+        // Arrange
+        using var responseContent = await Feature.LoadFileToStringContent();
 
-    //     using var responseContent = await Feature.LoadFileToStringContent();
+        using var mockHttp = new MockHttpMessageHandler();
+        // No filter sends no query string: an empty parameter name matches the exact, empty query.
+        using var clientScope = mockHttp.ConfigureWithQueryAndCreateClient(
+            HttpMethod.Get,
+            _resourceUri.AbsoluteUri,
+            responseContent,
+            HttpStatusCode.OK,
+            _clientConfig,
+            queryParameterName: string.Empty);
 
-    //     using var mockHttp = new MockHttpMessageHandler();
-    //     mockHttp
-    //         .Expect(httpMethod, requestUri)
-    //         .WithHeaders("Authorization", $"Bearer {_clientConfig.ApiToken}")
-    //         .WithHeaders("Accept", MimeTypes.Application.Json)
-    //         .WithHeaders("User-Agent", HeaderValues.UserAgent.ToString())
-    //         .Respond(HttpStatusCode.OK, responseContent);
+        // Act
+        var result = await clientScope.Client
+            .Account(_accountId)
+            .Contacts()
+            .GetAll()
+            .ConfigureAwait(false);
 
-    //     var serviceCollection = new ServiceCollection();
-    //     serviceCollection
-    //         .AddMailtrapClient(_clientConfig)
-    //         .ConfigurePrimaryHttpMessageHandler(() => mockHttp);
+        // Assert
+        mockHttp.VerifyNoOutstandingExpectation();
 
-    //     using var services = serviceCollection.BuildServiceProvider();
-    //     var client = services.GetRequiredService<IMailtrapClient>();
+        result.Should().NotBeNull();
+        result.Data.Should().HaveCount(2);
 
-    //     // Act
-    //     var result = await client
-    //         .Account(_accountId)
-    //         .Contacts()
-    //         .GetAll()
-    //         .ConfigureAwait(false);
+        var subscribed = result.Data[0];
+        subscribed.Id.Should().Be("018dd5e3-f6d2-7c00-8f9b-e5c3f2d8a132");
+        subscribed.Email.Should().Be("john.smith@example.com");
+        subscribed.Status.Should().Be(ContactStatus.Subscribed);
+        subscribed.ListIds.Should().Equal(1, 2);
+        subscribed.Fields["first_name"].ToString().Should().Be("John");
+        subscribed.CreatedAt.Should().Be(DateTimeOffset.FromUnixTimeMilliseconds(1742820600230));
+        subscribed.UpdatedAt.Should().Be(DateTimeOffset.FromUnixTimeMilliseconds(1742820600230));
 
-    //     // Assert
-    //     mockHttp.VerifyNoOutstandingExpectation();
+        var unsubscribed = result.Data[1];
+        unsubscribed.Status.Should().Be(ContactStatus.Unsubscribed);
+        unsubscribed.ListIds.Should().Equal(3);
+        unsubscribed.Fields.Should().BeEmpty();
 
-    //     result.Should()
-    //         .NotBeNull().And
-    //         .HaveCount(3);
-    // }
+        result.Pagination.Should().NotBeNull();
+        result.Pagination!.Token.Should().BeNull();
+        result.Pagination.PrevToken.Should().BeNull();
+        result.Pagination.NextToken.Should().Be("WzE3NDI5MDY5OTkxMjMsIjAxOGRkNWUzLWY2ZDItN2MwMC04ZjliLTAwMDAwMDAwMDAwMiJd");
+        result.Pagination.PrevUrl.Should().BeNull();
+        result.Pagination.NextUrl.Should().NotBeNull();
+    }
+
+    [Test]
+    public async Task GetAll_WithFilter_Success()
+    {
+        // Arrange
+        var nextToken = "WzE3NDI5MDY5OTkxMjMsIjAxOGRkNWUzLWY2ZDItN2MwMC04ZjliLTAwMDAwMDAwMDAwMiJd";
+        var filter = new ContactListFilter
+        {
+            ListId = 3229,
+            SegmentId = 12,
+            Status = ContactStatus.Subscribed,
+            Email = "john@",
+            PerPage = 10,
+            Token = nextToken
+        };
+
+        using var responseContent = await Feature.LoadFileToStringContent();
+
+        using var mockHttp = new MockHttpMessageHandler();
+        mockHttp
+            .Expect(HttpMethod.Get, _resourceUri.AbsoluteUri)
+            .WithHeaders("Authorization", $"Bearer {_clientConfig.ApiToken}")
+            .WithHeaders("Accept", MimeTypes.Application.Json)
+            .WithHeaders("User-Agent", HeaderValues.UserAgent.ToString())
+            .WithExactQueryString(new Dictionary<string, string>
+            {
+                ["list_id"] = "3229",
+                ["segment_id"] = "12",
+                ["status"] = "subscribed",
+                ["email"] = "john@",
+                ["per_page"] = "10",
+                ["token"] = nextToken
+            })
+            .Respond(HttpStatusCode.OK, responseContent);
+
+        var serviceCollection = new ServiceCollection();
+        serviceCollection
+            .AddMailtrapClient(_clientConfig)
+            .ConfigurePrimaryHttpMessageHandler(() => mockHttp);
+
+        using var services = serviceCollection.BuildServiceProvider();
+        var client = services.GetRequiredService<IMailtrapClient>();
+
+        // Act
+        var result = await client
+            .Account(_accountId)
+            .Contacts()
+            .GetAll(filter)
+            .ConfigureAwait(false);
+
+        // Assert
+        mockHttp.VerifyNoOutstandingExpectation();
+
+        result.Data.Should().ContainSingle().Which.ListIds.Should().Equal(3229);
+        result.Pagination!.Token.Should().Be(nextToken);
+        result.Pagination.NextToken.Should().BeNull();
+        result.Pagination.NextUrl.Should().BeNull();
+    }
+
+    [Test]
+    public async Task GetAll_Unprocessable()
+    {
+        // Arrange
+        var filter = new ContactListFilter { SegmentId = 404 };
+
+        using var responseContent = await Feature.LoadFileToStringContent();
+
+        using var mockHttp = new MockHttpMessageHandler();
+        using var clientScope = mockHttp.ConfigureWithQueryAndCreateClient(
+            HttpMethod.Get,
+            _resourceUri.AbsoluteUri,
+            responseContent,
+            HttpStatusCode.UnprocessableContent,
+            _clientConfig,
+            queryParameterName: "segment_id",
+            queryParameterValue: "404");
+
+        // Act
+        var act = () => clientScope.Client
+            .Account(_accountId)
+            .Contacts()
+            .GetAll(filter);
+
+        // Assert
+        await act.Should()
+            .ThrowAsync<HttpRequestFailedException>()
+            .Where(ex => ex.StatusCode == HttpStatusCode.UnprocessableContent)
+            .WithMessage("*not found*");
+
+        mockHttp.VerifyNoOutstandingExpectation();
+    }
 
     [Test]
     public async Task Create_Success()

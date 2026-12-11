@@ -1,0 +1,100 @@
+Mailtrap.sln
+  h_68ae9308e52348 133-134,601-612,656
+README.md
+  h_68ae9308e52348 306
+examples/Mailtrap.Example.ContactSegments/Mailtrap.Example.ContactSegments.csproj
+  h_68ae9308e52348 1
+examples/Mailtrap.Example.ContactSegments/Program.cs
+  h_68ae9308e52348 1-99
+examples/Mailtrap.Example.ContactSegments/Properties/launchSettings.json
+  h_68ae9308e52348 1-10
+examples/Mailtrap.Example.ContactSegments/appsettings.json
+  h_68ae9308e52348 1-17
+src/Mailtrap.Abstractions/ContactSegments/IContactSegmentCollectionResource.cs
+  h_68ae9308e52348 1-47
+src/Mailtrap.Abstractions/ContactSegments/IContactSegmentResource.cs
+  h_68ae9308e52348 1-67
+src/Mailtrap.Abstractions/ContactSegments/Models/ContactSegment.cs
+  h_68ae9308e52348 1-80
+src/Mailtrap.Abstractions/ContactSegments/Models/ContactSegmentCondition.cs
+  h_68ae9308e52348 1-55
+src/Mailtrap.Abstractions/ContactSegments/Models/ContactSegmentList.cs
+  h_68ae9308e52348 1-31
+src/Mailtrap.Abstractions/ContactSegments/Models/ContactSegmentListFilter.cs
+  h_68ae9308e52348 1-26
+src/Mailtrap.Abstractions/ContactSegments/Models/ContactSegmentStats.cs
+  h_68ae9308e52348 1-30
+src/Mailtrap.Abstractions/ContactSegments/Requests/CreateContactSegmentRequest.cs
+  h_68ae9308e52348 1-76
+src/Mailtrap.Abstractions/ContactSegments/Requests/UpdateContactSegmentRequest.cs
+  h_68ae9308e52348 1-50
+src/Mailtrap.Abstractions/ContactSegments/Validators/CreateContactSegmentRequestValidator.cs
+  h_68ae9308e52348 1-23
+src/Mailtrap.Abstractions/ContactSegments/Validators/UpdateContactSegmentRequestValidator.cs
+  h_68ae9308e52348 1-26
+src/Mailtrap.Abstractions/Contacts/IContactCollectionResource.cs
+  h_68ae9308e52348 86-111
+src/Mailtrap.Abstractions/GlobalSuppressions.cs
+  h_68ae9308e52348 43-45
+src/Mailtrap.Abstractions/GlobalUsings.cs
+  h_68ae9308e52348 47-50
+src/Mailtrap/ContactSegments/ContactSegmentCollectionResource.cs
+  h_68ae9308e52348 1-52
+src/Mailtrap/ContactSegments/ContactSegmentResource.cs
+  h_68ae9308e52348 1-29
+src/Mailtrap/ContactSegments/Responses/ContactSegmentResponseDto.cs
+  h_68ae9308e52348 1-13
+src/Mailtrap/Contacts/ContactCollectionResource.cs
+  h_68ae9308e52348 11,43-48
+src/Mailtrap/GlobalUsings.cs
+  h_68ae9308e52348 49-52
+tests/Mailtrap.IntegrationTests/ContactSegments/ContactSegmentIntegrationTests.cs
+  h_68ae9308e52348 1-536
+tests/Mailtrap.IntegrationTests/ContactSegments/Create_Success.json
+  h_68ae9308e52348 1-22
+tests/Mailtrap.IntegrationTests/ContactSegments/Delete_Unprocessable.json
+  h_68ae9308e52348 1-7
+tests/Mailtrap.IntegrationTests/ContactSegments/GetAll_Success.json
+  h_68ae9308e52348 1-63
+tests/Mailtrap.IntegrationTests/ContactSegments/GetAll_WithFilter_Success.json
+  h_68ae9308e52348 1-20
+tests/Mailtrap.IntegrationTests/ContactSegments/GetDetails_NotFound.json
+  h_68ae9308e52348 1-3
+tests/Mailtrap.IntegrationTests/ContactSegments/GetDetails_Success.json
+  h_68ae9308e52348 1-26
+tests/Mailtrap.IntegrationTests/ContactSegments/Update_Success.json
+  h_68ae9308e52348 1-22
+tests/Mailtrap.IntegrationTests/ContactSegments/Update_Unprocessable.json
+  h_68ae9308e52348 1-10
+tests/Mailtrap.IntegrationTests/ContactSegments/Update_WithEmptyConditions_Success.json
+  h_68ae9308e52348 1-9
+tests/Mailtrap.IntegrationTests/GlobalUsings.cs
+  h_68ae9308e52348 28-29
+tests/Mailtrap.IntegrationTests/TestConstants/UrlSegmentsTestConstants.cs
+  h_68ae9308e52348 30
+tests/Mailtrap.UnitTests/ContactSegments/ContactSegmentCollectionResourceTests.cs
+  h_68ae9308e52348 1-107
+tests/Mailtrap.UnitTests/ContactSegments/ContactSegmentResourceTests.cs
+  h_68ae9308e52348 1-54
+tests/Mailtrap.UnitTests/ContactSegments/Requests/CreateContactSegmentRequestTests.cs
+  h_68ae9308e52348 1-125
+tests/Mailtrap.UnitTests/ContactSegments/Requests/UpdateContactSegmentRequestTests.cs
+  h_68ae9308e52348 1-89
+tests/Mailtrap.UnitTests/Contacts/ContactCollectionResourceTests.cs
+  h_68ae9308e52348 188-233
+tests/Mailtrap.UnitTests/GlobalUsings.cs
+  h_68ae9308e52348 42-44
+tests/Mailtrap.UnitTests/TestConstants/UrlSegmentsTestConstants.cs
+  h_68ae9308e52348 25
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "2bceff57a5dd1559daf10bb3a3d77a0ad9308eb7",
+  "prompts": {},
+  "humans": {
+    "h_68ae9308e52348": {
+      "author": "Alex Shchyhol <oleksandr.shchyhol@railsware.com>"
+    }
+  }
+}

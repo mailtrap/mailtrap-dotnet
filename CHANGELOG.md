@@ -1,3 +1,16 @@
+## [3.11.1] - 2026-12-16
+
+<!-- Release notes generated using configuration in .github/release.yml at main -->
+
+## What's Changed
+### Dependencies
+* Bump NUnit from 4.6.1 to 5.0.0 by @dependabot[bot] in https://github.com/mailtrap/mailtrap-dotnet/pull/286
+* Bump the minor-and-patch group with 8 updates by @dependabot[bot] in https://github.com/mailtrap/mailtrap-dotnet/pull/289
+* Bump dotnet-sdk from 10.0.404 to 10.0.405 in the minor-and-patch group by @dependabot[bot] in https://github.com/mailtrap/mailtrap-dotnet/pull/288
+
+
+**Full Changelog**: https://github.com/mailtrap/mailtrap-dotnet/compare/v3.11.0...v3.11.1
+
 ## [3.11.0] - 2026-12-07
 
 <!-- Release notes generated using configuration in .github/release.yml at main -->

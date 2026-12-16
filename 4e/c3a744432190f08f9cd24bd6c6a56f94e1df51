@@ -1,0 +1,14 @@
+examples/Mailtrap.Example.Contact/Program.cs
+  h_68ae9308e52348 112
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "4ec3a744432190f08f9cd24bd6c6a56f94e1df51",
+  "prompts": {},
+  "humans": {
+    "h_68ae9308e52348": {
+      "author": "Alex Shchyhol <oleksandr.shchyhol@railsware.com>"
+    }
+  }
+}

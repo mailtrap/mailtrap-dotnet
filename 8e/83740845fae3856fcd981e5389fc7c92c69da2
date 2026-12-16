@@ -1,0 +1,19 @@
+.github/workflows/build.yml
+  s_4ec454d016fec7::t_7d700b7755e53c 46
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "8e83740845fae3856fcd981e5389fc7c92c69da2",
+  "prompts": {},
+  "sessions": {
+    "s_4ec454d016fec7": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "44c56058-e7f0-4911-967a-11bd5be7be13",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "Igor Dobryn <igor.dobryn@railsware.com>"
+    }
+  }
+}

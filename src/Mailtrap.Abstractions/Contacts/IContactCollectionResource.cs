@@ -84,6 +84,32 @@ public interface IContactCollectionResource : IRestResource
     public IContactListResource List(long listId);
 
     /// <summary>
+    /// Gets contact segment collection resource for the account, represented by this resource instance.
+    /// </summary>
+    ///
+    /// <returns>
+    /// <see cref="IContactSegmentCollectionResource"/> for the account, represented by this resource instance.
+    /// </returns>
+    public IContactSegmentCollectionResource Segments();
+
+    /// <summary>
+    /// Gets resource for a specific contact segment identified by <paramref name="segmentId"/>.
+    /// </summary>
+    ///
+    /// <param name="segmentId">
+    /// Unique Contact Segment ID to get resource for.
+    /// </param>
+    ///
+    /// <returns>
+    /// <see cref="IContactSegmentResource"/> for the contact segment with the specified ID.
+    /// </returns>
+    ///
+    /// <exception cref="ArgumentOutOfRangeException">
+    /// When <paramref name="segmentId"/> is less than or equal to zero.
+    /// </exception>
+    public IContactSegmentResource Segment(long segmentId);
+
+    /// <summary>
     /// Gets contact field collection resource for the account, represented by this resource instance.
     /// </summary>
     ///
@@ -121,6 +147,29 @@ public interface IContactCollectionResource : IRestResource
     /// <see cref="IContactEventCollectionResource"/> for the account, represented by this resource instance.
     /// </returns>
     public IContactEventCollectionResource Events(string contactId);
+
+    /// <summary>
+    /// Gets a page of the account's contacts, matching the specified <paramref name="filter"/>.
+    /// </summary>
+    ///
+    /// <param name="filter">
+    /// Optional filtering and pagination parameters.
+    /// </param>
+    ///
+    /// <param name="cancellationToken">
+    /// Token to control operation cancellation.
+    /// </param>
+    ///
+    /// <returns>
+    /// A page of contacts and the pagination metadata.
+    /// </returns>
+    ///
+    /// <remarks>
+    /// Pagination is cursor based: pass <see cref="CursorPagination.NextToken"/> as
+    /// <see cref="ContactListFilter.Token"/> to get the next page, and stop when it is <see langword="null"/>.<br />
+    /// The API rejects an invalid filter value with HTTP 422 instead of ignoring it.
+    /// </remarks>
+    public Task<ContactPage> GetAll(ContactListFilter? filter = null, CancellationToken cancellationToken = default);
 
     /// <summary>
     /// Creates a new contact with details specified by <paramref name="request"/>.

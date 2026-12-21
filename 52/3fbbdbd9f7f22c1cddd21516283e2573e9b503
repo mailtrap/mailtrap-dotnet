@@ -1,0 +1,19 @@
+src/Mailtrap.Abstractions/ContactSegments/Models/ContactSegmentCondition.cs
+  s_11e563fabdb286::t_215132a5395598 48
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "523fbbdbd9f7f22c1cddd21516283e2573e9b503",
+  "prompts": {},
+  "sessions": {
+    "s_11e563fabdb286": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "ee028f35-3139-480c-b695-4643a3d86711",
+        "model": "unknown"
+      },
+      "human_author": "Alex Shchyhol <oleksandr.shchyhol@railsware.com>"
+    }
+  }
+}

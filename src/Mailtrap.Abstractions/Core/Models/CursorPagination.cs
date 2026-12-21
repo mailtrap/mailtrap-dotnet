@@ -34,7 +34,8 @@ public sealed record CursorPagination
     /// </summary>
     ///
     /// <value>
-    /// Cursor for the next page, or <see langword="null"/> on the last page.
+    /// Cursor for the next page, or <see langword="null"/> when a page comes back with fewer items than the page size.
+    /// A full page always gets a cursor, so the page after it can be empty.
     /// </value>
     [JsonPropertyName("next_token")]
     [JsonPropertyOrder(3)]
@@ -78,7 +79,8 @@ public sealed record CursorPagination
     /// </summary>
     ///
     /// <value>
-    /// URL of the next page, or <see langword="null"/> on the last page.
+    /// URL of the next page, or <see langword="null"/> when a page comes back with fewer items than the page size.
+    /// A full page always gets one, so the page after it can be empty.
     /// </value>
     [JsonPropertyName("next_url")]
     [JsonPropertyOrder(7)]

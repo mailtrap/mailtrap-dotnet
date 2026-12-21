@@ -32,7 +32,7 @@ public sealed record ContactsListFilter
     ///
     /// <value>
     /// <see cref="ContactStatus.Subscribed"/>, <see cref="ContactStatus.Unsubscribed"/>,
-    /// or <see langword="null"/> for no filtering.
+    /// or <see langword="null"/> or <c>ContactStatus.None</c> for no filtering.
     /// </value>
     public ContactStatus? Status { get; set; }
 

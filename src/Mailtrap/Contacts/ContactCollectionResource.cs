@@ -84,7 +84,7 @@ internal sealed class ContactCollectionResource : RestResource, IContactCollecti
             uri = uri.AppendQueryParameter(SegmentIdQueryParameter, filter.SegmentId.Value.ToUriSegment());
         }
 
-        if (filter.Status is not null)
+        if (filter.Status is not null && filter.Status != ContactStatus.None)
         {
             uri = uri.AppendQueryParameter(StatusQueryParameter, filter.Status.ToString());
         }

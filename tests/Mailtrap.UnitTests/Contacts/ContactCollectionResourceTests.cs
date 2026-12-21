@@ -354,6 +354,37 @@ internal sealed class ContactCollectionResourceTests
     }
 
     [Test]
+    public async Task GetAll_ShouldNotAppendStatus_WhenStatusIsNone()
+    {
+        // Arrange
+        var commandFactoryMock = new Mock<IRestResourceCommandFactory>();
+        var commandMock = new Mock<IRestResourceCommand<ContactPage>>();
+        commandMock
+            .Setup(c => c.Execute(It.IsAny<CancellationToken>()))
+            .ReturnsAsync(new ContactPage());
+
+        Uri? capturedUri = null;
+        commandFactoryMock
+            .Setup(f => f.CreateGet<ContactPage>(It.IsAny<Uri>()))
+            .Callback<Uri, string[]>((uri, _) => capturedUri = uri)
+            .Returns(commandMock.Object);
+
+        var resource = new ContactCollectionResource(commandFactoryMock.Object, _resourceUri);
+        var filter = new ContactsListFilter
+        {
+            ListId = 3229,
+            Status = ContactStatus.None
+        };
+
+        // Act
+        await resource.GetAll(filter);
+
+        // Assert
+        capturedUri.Should().NotBeNull();
+        capturedUri!.Query.Should().Be("?list_id=3229");
+    }
+
+    [Test]
     public async Task GetAll_ShouldAppendAllQueryParameters_WhenAllFiltersAreProvided()
     {
         // Arrange

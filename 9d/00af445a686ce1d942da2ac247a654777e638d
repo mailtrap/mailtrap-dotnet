@@ -1,0 +1,39 @@
+src/Mailtrap.Abstractions/Contacts/Models/ContactsListFilter.cs
+  s_9f5a092d19c753::t_5f8ef603d1a5a8 35
+src/Mailtrap/Contacts/ContactCollectionResource.cs
+  s_f14bcf07558401::t_e50b81efd5041c 87
+tests/Mailtrap.UnitTests/Contacts/ContactCollectionResourceTests.cs
+  s_5b986b0cf2583a::t_b6230466f2570c 356-386
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "9d00af445a686ce1d942da2ac247a654777e638d",
+  "prompts": {},
+  "sessions": {
+    "s_5b986b0cf2583a": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "6819cc3e-56fe-4754-8468-ecd12fe4a8e1",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "Alex Shchyhol <oleksandr.shchyhol@railsware.com>"
+    },
+    "s_9f5a092d19c753": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "b0b8c518-94e7-4a87-abd3-d067e2af0833",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "Alex Shchyhol <oleksandr.shchyhol@railsware.com>"
+    },
+    "s_f14bcf07558401": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "e16fa9f3-7003-4a0e-bed5-0cff3ccdb518",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "Alex Shchyhol <oleksandr.shchyhol@railsware.com>"
+    }
+  }
+}

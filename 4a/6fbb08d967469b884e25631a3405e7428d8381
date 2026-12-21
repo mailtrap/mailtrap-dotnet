@@ -1,0 +1,19 @@
+src/Mailtrap.Abstractions/Core/Models/CursorPagination.cs
+  s_54da69cf09edbc::t_c72d20513d7c36 37-38,82-83
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "4a6fbb08d967469b884e25631a3405e7428d8381",
+  "prompts": {},
+  "sessions": {
+    "s_54da69cf09edbc": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "73c6366e-815d-429e-a108-a3b90336d8b8",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "Alex Shchyhol <oleksandr.shchyhol@railsware.com>"
+    }
+  }
+}

@@ -45,7 +45,7 @@ public sealed record ContactSegmentCondition
     /// </value>
     ///
     /// <remarks>
-    /// Values read from a response are <see cref="JsonElement"/> instances.
+    /// Values read from a response are <see cref="JsonElement"/> instances, or <see langword="null"/>.
     /// A <see langword="null"/> value is sent as <c>null</c>.
     /// </remarks>
     [JsonPropertyName("value")]

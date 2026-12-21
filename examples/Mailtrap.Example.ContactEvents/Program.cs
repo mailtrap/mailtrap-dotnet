@@ -32,9 +32,9 @@ try
     // Get resource for contacts collection
     IContactCollectionResource contactsResource = accountResource.Contacts();
 
-    // Get all contacts for account
-    // TODO: Enable when GetAll is implemented
-    IList<Contact> contacts = /*await contactsResource.GetAll()*/ [];
+    // Get the first page of contacts for account
+    ContactPage contactsPage = await contactsResource.GetAll();
+    IList<Contact> contacts = contactsPage.Data;
 
     Contact? contact = contacts.Count > 0 ? contacts[0] : null;
     if (contact is null)

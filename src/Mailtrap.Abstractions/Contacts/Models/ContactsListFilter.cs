@@ -5,7 +5,7 @@ namespace Mailtrap.Contacts.Models;
 /// Represents a set of filtering and pagination parameters for listing contacts.<br/>
 /// Only the parameters that are set are sent. A contact must match all of them.
 /// </summary>
-public sealed record ContactListFilter
+public sealed record ContactsListFilter
 {
     /// <summary>
     /// Gets or sets the identifier of the contact list to filter by.

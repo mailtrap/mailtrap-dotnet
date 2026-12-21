@@ -55,7 +55,7 @@ internal sealed class ContactCollectionResource : RestResource, IContactCollecti
     public IContactEventCollectionResource Events(string contactId)
         => new ContactEventCollectionResource(RestResourceCommandFactory, ResourceUri.Append(contactId).Append(EventsSegment));
 
-    public async Task<ContactPage> GetAll(ContactListFilter? filter = null, CancellationToken cancellationToken = default)
+    public async Task<ContactPage> GetAll(ContactsListFilter? filter = null, CancellationToken cancellationToken = default)
         => await RestResourceCommandFactory
             .CreateGet<ContactPage>(CreateListUri(filter))
             .Execute(cancellationToken)
@@ -65,7 +65,7 @@ internal sealed class ContactCollectionResource : RestResource, IContactCollecti
         => await Create<CreateContactRequestDto, CreateContactResponse>(request.ToDto(), cancellationToken).ConfigureAwait(false);
 
 
-    private Uri CreateListUri(ContactListFilter? filter)
+    private Uri CreateListUri(ContactsListFilter? filter)
     {
         var uri = ResourceUri;
 

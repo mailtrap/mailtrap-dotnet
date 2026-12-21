@@ -337,7 +337,7 @@ internal sealed class ContactCollectionResourceTests
             .Returns(commandMock.Object);
 
         var resource = new ContactCollectionResource(commandFactoryMock.Object, _resourceUri);
-        var filter = new ContactListFilter
+        var filter = new ContactsListFilter
         {
             SegmentId = 12,
             Status = ContactStatus.Subscribed,
@@ -370,7 +370,7 @@ internal sealed class ContactCollectionResourceTests
             .Returns(commandMock.Object);
 
         var resource = new ContactCollectionResource(commandFactoryMock.Object, _resourceUri);
-        var filter = new ContactListFilter
+        var filter = new ContactsListFilter
         {
             ListId = 3229,
             SegmentId = 12,

@@ -85,7 +85,7 @@ internal sealed class ContactsIntegrationTests
     {
         // Arrange
         var nextToken = "WzE3NDI5MDY5OTkxMjMsIjAxOGRkNWUzLWY2ZDItN2MwMC04ZjliLTAwMDAwMDAwMDAwMiJd";
-        var filter = new ContactListFilter
+        var filter = new ContactsListFilter
         {
             ListId = 3229,
             SegmentId = 12,
@@ -142,7 +142,7 @@ internal sealed class ContactsIntegrationTests
     public async Task GetAll_Unprocessable()
     {
         // Arrange
-        var filter = new ContactListFilter { SegmentId = 404 };
+        var filter = new ContactsListFilter { SegmentId = 404 };
 
         using var responseContent = await Feature.LoadFileToStringContent();
 

@@ -35,7 +35,7 @@ try
     await ListSubscribedContacts(logger, contactsResource);
 
     // Find contacts by email (case-insensitive substring match)
-    ContactPage contactsByEmail = await contactsResource.GetAll(new ContactListFilter { Email = contactEmail });
+    ContactPage contactsByEmail = await contactsResource.GetAll(new ContactsListFilter { Email = contactEmail });
 
     Contact? contact = contactsByEmail.Data
         .FirstOrDefault(p => string.Equals(p.Email, contactEmail, StringComparison.OrdinalIgnoreCase));
@@ -110,7 +110,7 @@ internal sealed partial class Program
     {
         // Set SegmentId to list only the contacts of one contact segment.
         // Mailtrap.Example.ContactSegments does that for the segment it creates.
-        var filter = new ContactListFilter
+        var filter = new ContactsListFilter
         {
             Status = ContactStatus.Subscribed,
             PerPage = 25

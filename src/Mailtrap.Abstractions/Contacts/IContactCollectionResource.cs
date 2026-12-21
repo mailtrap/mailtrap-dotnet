@@ -166,10 +166,10 @@ public interface IContactCollectionResource : IRestResource
     ///
     /// <remarks>
     /// Pagination is cursor based: pass <see cref="CursorPagination.NextToken"/> as
-    /// <see cref="ContactListFilter.Token"/> to get the next page, and stop when it is <see langword="null"/>.<br />
+    /// <see cref="ContactsListFilter.Token"/> to get the next page, and stop when it is <see langword="null"/>.<br />
     /// The API rejects an invalid filter value with HTTP 422 instead of ignoring it.
     /// </remarks>
-    public Task<ContactPage> GetAll(ContactListFilter? filter = null, CancellationToken cancellationToken = default);
+    public Task<ContactPage> GetAll(ContactsListFilter? filter = null, CancellationToken cancellationToken = default);
 
     /// <summary>
     /// Creates a new contact with details specified by <paramref name="request"/>.

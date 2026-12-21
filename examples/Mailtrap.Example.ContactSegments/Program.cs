@@ -63,7 +63,7 @@ try
         details.Name, details.Stats?.ContactsCount, details.Stats?.SubscribedContactsCount);
 
     // List the subscribed contacts that match the segment
-    var contactsFilter = new ContactListFilter { SegmentId = segment.Id, Status = ContactStatus.Subscribed };
+    var contactsFilter = new ContactsListFilter { SegmentId = segment.Id, Status = ContactStatus.Subscribed };
     ContactPage contacts = await contactsResource.GetAll(contactsFilter);
     logger.LogInformation("Fetched {Count} subscribed contact(s) of the segment.", contacts.Data.Count);
 

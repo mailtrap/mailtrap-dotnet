@@ -39,8 +39,8 @@ public sealed record ContactSegmentCondition
     /// </summary>
     ///
     /// <value>
-    /// Any JSON value the operator takes: a string, a number, a list,
-    /// a list of inner <see cref="ContactSegmentCondition"/> objects,
+    /// Any JSON value the operator takes: a string, a date as a <c>YYYY-MM-DD</c> string,
+    /// a number, a list, a list of inner <see cref="ContactSegmentCondition"/> objects,
     /// or <see langword="null"/> for operators that take none.
     /// </value>
     ///

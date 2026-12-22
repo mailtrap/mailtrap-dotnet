@@ -31,11 +31,13 @@ try
     // Get resource for contacts collection
     IContactCollectionResource contactsResource = accountResource.Contacts();
 
-    // Get all contacts for account
-    // TODO: Enable when GetAll is implemented
-    IList<Contact> contacts = /*await contactsResource.GetAll()*/ [];
+    // List the subscribed contacts, two pages of 25
+    await ListSubscribedContacts(logger, contactsResource);
 
-    Contact? contact = contacts
+    // Find contacts by email (case-insensitive substring match)
+    ContactPage contactsByEmail = await contactsResource.GetAll(new ContactsListFilter { Email = contactEmail });
+
+    Contact? contact = contactsByEmail.Data
         .FirstOrDefault(p => string.Equals(p.Email, contactEmail, StringComparison.OrdinalIgnoreCase));
 
 
@@ -97,4 +99,30 @@ catch (Exception ex)
     logger.LogError(ex, "An error occurred during API call.");
     Environment.FailFast(ex.Message);
     throw;
+}
+
+internal sealed partial class Program
+{
+    // Kept outside the top-level statements to stay within the CA1506 coupling limit.
+    private static async Task ListSubscribedContacts(
+        ILogger logger,
+        IContactCollectionResource contactsResource)
+    {
+        // Set SegmentId to list only the contacts of one contact segment.
+        // Mailtrap.Example.ContactSegments does that for the segment it creates.
+        var filter = new ContactsListFilter
+        {
+            Status = ContactStatus.Subscribed,
+            PerPage = 25
+        };
+        ContactPage page = await contactsResource.GetAll(filter);
+        logger.LogInformation("Fetched {Count} subscribed contact(s).", page.Data.Count);
+
+        // Pagination is cursor based: pass the returned token back to get the next page
+        if (page.Pagination?.NextToken is not null)
+        {
+            ContactPage nextPage = await contactsResource.GetAll(filter with { Token = page.Pagination.NextToken });
+            logger.LogInformation("Fetched {Count} more contact(s).", nextPage.Data.Count);
+        }
+    }
 }

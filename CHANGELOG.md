@@ -1,3 +1,16 @@
+## [3.12.0] - 2026-12-30
+
+<!-- Release notes generated using configuration in .github/release.yml at main -->
+
+## What's Changed
+### Changes
+* Add Contact Segments API and the contacts list by @oshchyhol in https://github.com/mailtrap/mailtrap-dotnet/pull/287
+### Dependencies
+* Bump the minor-and-patch group with 1 update by @dependabot[bot] in https://github.com/mailtrap/mailtrap-dotnet/pull/291
+
+
+**Full Changelog**: https://github.com/mailtrap/mailtrap-dotnet/compare/v3.11.1...v3.12.0
+
 ## [3.11.1] - 2026-12-16
 
 <!-- Release notes generated using configuration in .github/release.yml at main -->
